@@ -9,12 +9,9 @@ import {
   ChevronRight,
   Clock,
   MapPin,
-  Ticket,
-  Users,
   X,
 } from 'lucide-react';
 import { ClubEvent, EventKind } from '../data/communityData';
-import { SafeImage } from '../components/SafeImage';
 
 interface UpcomingProgramsSectionProps {
   events: ClubEvent[];
@@ -117,13 +114,13 @@ export function UpcomingProgramsSection({
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
             <div>
               <p className="font-mono text-xs text-[#A78BFA] mb-2">
-                Delhi NCR Route · {visible.length} {visible.length === 1 ? 'stop' : 'stops'}
+                LGTM COMMUNITY CALENDAR · {visible.length} {visible.length === 1 ? 'event' : 'events'}
               </p>
               <h2 className="font-display text-3xl sm:text-5xl font-extrabold tracking-[-0.03em] text-white leading-[1.06]">
                 Upcoming programs.
               </h2>
               <p className="text-sm text-white/55 mt-2">
-                Hover a stop to spotlight it and preview details. Click to open the catalogue &amp; Luma link.
+                Three confirmed events coming up. Open a card for details and registration links.
               </p>
             </div>
 
@@ -198,10 +195,6 @@ export function UpcomingProgramsSection({
               {visible.map((ev, idx) => {
                 const isHovered = hoveredId === ev.id;
                 const dimmed = isAnyHovered && !isHovered;
-                const claimed = claimedIds.includes(ev.id);
-                const taken = ev.baseTaken + (claimed ? 1 : 0);
-                const left = Math.max(0, ev.capacity - taken);
-                const fillPct = Math.min(100, Math.round((taken / ev.capacity) * 100));
                 const isLast = idx === visible.length - 1;
 
                 return (
@@ -210,8 +203,8 @@ export function UpcomingProgramsSection({
                     onMouseEnter={() => setHoveredId(ev.id)}
                     onMouseLeave={() => setHoveredId(null)}
                     className={`relative w-[300px] sm:w-[340px] shrink-0 flex flex-col transition-all duration-300 ease-out ${
-                      dimmed ? 'grayscale opacity-30' : 'grayscale-0 opacity-100'
-                    }`}
+                      isHovered ? 'z-30' : 'z-0'
+                    } ${dimmed ? 'grayscale brightness-[0.35] opacity-20' : 'grayscale-0 brightness-100 opacity-100'}`}
                   >
                     {/* Program Card */}
                     <article
@@ -227,70 +220,76 @@ export function UpcomingProgramsSection({
                         }
                       }}
                       aria-label={`Open catalogue for ${ev.title}`}
-                      className={`group relative w-full text-left rounded-xl overflow-hidden bg-[#100C18] border transition-all duration-300 ease-out cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C4B5FD] ${
+                      className={`group relative w-full text-left rounded-xl overflow-visible bg-[#100C18] border transition-all duration-300 ease-out cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C4B5FD] ${
                         isHovered
                           ? '-translate-y-2 border-[#A78BFA]/80 shadow-[0_20px_44px_-16px_rgba(0,0,0,0.9)]'
                           : 'border-white/[0.1] hover:border-[#A78BFA]/60'
                       }`}
                     >
-                      {/* Clean Landscape Photo with Smooth Reveal Overlay on Hover */}
-                      <div className="relative w-full overflow-hidden bg-[#05040A] aspect-[16/10]">
-                        <SafeImage
-                          src={ev.image || ''}
-                          alt={ev.imageAlt || ev.title}
-                          fallbackLabel={ev.title}
-                          className={`w-full h-full block object-cover object-center transition-transform duration-500 ease-out ${
-                            isHovered
-                              ? 'scale-[1.06]'
-                              : dimmed
-                              ? 'grayscale'
-                              : ''
-                          }`}
-                        />
-
-                        {/* Smooth Dark Gradient Scrim + Rich Hover Details */}
-                        <div
-                          className={`absolute inset-0 bg-gradient-to-t from-[#090611] via-[#090611]/75 to-transparent p-4 flex flex-col justify-end transition-opacity duration-250 ${
-                            isHovered ? 'opacity-100' : 'opacity-0'
-                          }`}
-                        >
-                          <p className="text-xs text-white/85 leading-relaxed line-clamp-3">
-                            {ev.blurb}
+                      {/* Typographic event poster — upcoming events use posters, not past-event photography */}
+                      <div
+                        className="relative w-full overflow-hidden rounded-t-xl aspect-[16/10] flex flex-col justify-between p-5 sm:p-6"
+                        style={{
+                          background: ev.id === 'hack-the-new-year-2027'
+                            ? 'radial-gradient(circle at 82% 18%, rgba(196,255,62,.28), transparent 28%), linear-gradient(135deg,#17152A 0%,#39206D 55%,#100C18 100%)'
+                            : ev.id === 'builders-brews-bengaluru-jan-16'
+                            ? 'radial-gradient(circle at 85% 15%, rgba(255,79,216,.3), transparent 30%), linear-gradient(135deg,#24102D 0%,#5A236D 55%,#100C18 100%)'
+                            : 'radial-gradient(circle at 82% 18%, rgba(255,224,51,.25), transparent 30%), linear-gradient(135deg,#21172D 0%,#49316D 55%,#100C18 100%)'
+                        }}
+                      >
+                        <div className="absolute inset-0 opacity-[0.14]" aria-hidden="true" style={{ backgroundImage: 'linear-gradient(rgba(255,255,255,.22) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.22) 1px, transparent 1px)', backgroundSize: '28px 28px' }} />
+                        <div className="relative z-10 flex items-start justify-between gap-3">
+                          <span className="font-mono text-[10px] sm:text-xs tracking-[0.18em] uppercase text-white/75">LGTM presents</span>
+                          <span className="font-mono text-[10px] sm:text-xs tracking-wider text-white/75 border border-white/25 rounded-full px-2.5 py-1">{ev.city}</span>
+                        </div>
+                        <div className="relative z-10 max-w-[90%]">
+                          <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#C4B5FD] mb-2">{ev.dateShort}</p>
+                          <p className="font-display text-3xl sm:text-4xl font-black leading-[0.94] tracking-[-0.04em] text-white">
+                            {ev.id === 'hack-the-new-year-2027' ? <>HACK THE<br />NEW YEAR</> : ev.id === 'builders-brews-bengaluru-jan-16' ? <>BUILDERS<br /><span className="text-[#FFB4F0]">&amp; BREWS</span></> : <>BUILDERS<br /><span className="text-[#FFE033]">&amp; BREWS</span></>}
                           </p>
+                          <p className="font-mono text-[10px] sm:text-xs uppercase tracking-[0.18em] text-white/70 mt-3">{ev.id === 'hack-the-new-year-2027' ? '2027 · 3-day hackathon' : ev.id === 'builders-brews-bengaluru-jan-16' ? 'Bengaluru edition' : 'Nebius · Delhi edition'}</p>
+                        </div>
+                      </div>
 
-                          <div className="mt-2.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] text-white/65">
-                            <span className="inline-flex items-center gap-1">
-                              <MapPin className="w-3 h-3 text-[#C4B5FD]" aria-hidden="true" />
-                              {ev.spot}
-                            </span>
-                            <span className="inline-flex items-center gap-1">
-                              <Clock className="w-3 h-3 text-[#C4B5FD]" aria-hidden="true" />
-                              {ev.time}
-                            </span>
+                      {/* Hover details sit to the right of the focused card */}
+                      <div
+                        aria-hidden={!isHovered}
+                        className={`absolute left-full top-3 ml-10 w-[270px] sm:w-[310px] z-50 pointer-events-none rounded-xl border border-white/10 bg-[#08060F]/90 backdrop-blur-md p-5 shadow-[0_18px_50px_rgba(0,0,0,0.65)] transition-all duration-300 ease-out ${
+                          isHovered
+                            ? 'translate-x-0 opacity-100'
+                            : 'translate-x-2 opacity-0'
+                        }`}
+                      >
+                        <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#C4B5FD] mb-3">
+                          {ev.kind} · {ev.dateShort}
+                        </p>
+                        <p className="text-sm sm:text-[15px] text-white leading-relaxed font-semibold">
+                          {ev.blurb}
+                        </p>
+                        <div className="mt-4 space-y-2 text-xs text-white">
+                          <div className="flex items-start gap-2">
+                            <MapPin className="w-3.5 h-3.5 text-white shrink-0 mt-0.5" aria-hidden="true" />
+                            <span>{ev.spot} · {ev.city}</span>
+                          </div>
+                          <div className="flex items-start gap-2">
+                            <Clock className="w-3.5 h-3.5 text-white shrink-0 mt-0.5" aria-hidden="true" />
+                            <span>{ev.time}</span>
                           </div>
                         </div>
                       </div>
 
                       {/* Card Footer */}
-                      <div className="p-4">
+                      <div className="p-4 rounded-b-xl">
                         <div className="flex items-center justify-between gap-2 text-[11px] font-mono">
                           <span className="text-[#C4B5FD] tabular-nums">{ev.kind}</span>
                           <span className="text-white/45 tabular-nums">
-                            {left} left · {fillPct}%
+                            UPCOMING
                           </span>
                         </div>
 
                         <h3 className="font-display text-lg font-bold text-white leading-snug mt-1.5 line-clamp-2 min-h-[3.1rem]">
                           {ev.title}
                         </h3>
-
-                        {/* Subtle Capacity Bar */}
-                        <div className="mt-3 h-[2px] w-full bg-white/10 rounded-full overflow-hidden">
-                          <div
-                            className="h-full bg-[#7C3AED] rounded-full"
-                            style={{ width: `${fillPct}%` }}
-                          />
-                        </div>
 
                         {/* Quick Hover Action Row */}
                         <div className="mt-3.5 flex items-center justify-between gap-2 text-xs">
@@ -308,6 +307,18 @@ export function UpcomingProgramsSection({
                               className="inline-flex items-center gap-1 font-mono text-[11px] text-[#A78BFA] hover:text-white transition-colors"
                             >
                               Luma
+                              <ArrowUpRight className="w-3 h-3" aria-hidden="true" />
+                            </a>
+                          )}
+                          {ev.unstopUrl && (
+                            <a
+                              href={ev.unstopUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              onClick={(e) => e.stopPropagation()}
+                              className="inline-flex items-center gap-1 font-mono text-[11px] text-[#C4FF3E] hover:text-white transition-colors"
+                            >
+                              Unstop
                               <ArrowUpRight className="w-3 h-3" aria-hidden="true" />
                             </a>
                           )}
@@ -388,9 +399,6 @@ export function UpcomingProgramsSection({
         {selectedEvent && (() => {
           const ev = selectedEvent;
           const claimed = claimedIds.includes(ev.id);
-          const taken = ev.baseTaken + (claimed ? 1 : 0);
-          const left = Math.max(0, ev.capacity - taken);
-          const fillPct = Math.min(100, Math.round((taken / ev.capacity) * 100));
 
           return (
             <motion.div
@@ -422,24 +430,23 @@ export function UpcomingProgramsSection({
                 </button>
 
                 <div
-                  className={`relative w-full bg-[#05040A] overflow-hidden border-b border-white/[0.08] ${
-                    ev.id === 'lgtm-sdk-workshop'
-                      ? 'aspect-[1800/812]'
-                      : 'aspect-[16/9]'
-                  }`}
+                  className="relative w-full aspect-[16/9] overflow-hidden border-b border-white/[0.08] flex flex-col justify-between p-7"
+                  style={{
+                    background: ev.id === 'hack-the-new-year-2027'
+                      ? 'radial-gradient(circle at 82% 18%, rgba(196,255,62,.28), transparent 28%), linear-gradient(135deg,#17152A 0%,#39206D 55%,#100C18 100%)'
+                      : ev.id === 'builders-brews-bengaluru-jan-16'
+                      ? 'radial-gradient(circle at 85% 15%, rgba(255,79,216,.3), transparent 30%), linear-gradient(135deg,#24102D 0%,#5A236D 55%,#100C18 100%)'
+                      : 'radial-gradient(circle at 82% 18%, rgba(255,224,51,.25), transparent 30%), linear-gradient(135deg,#21172D 0%,#49316D 55%,#100C18 100%)'
+                  }}
                 >
-                  <SafeImage
-                    src={ev.image || ''}
-                    alt={ev.imageAlt || ev.title}
-                    fallbackLabel={ev.title}
-                    className={`w-full h-full block ${
-                      ev.id === 'lgtm-sdk-workshop' ? 'object-contain' : 'object-cover'
-                    }`}
-                  />
-                  <div
-                    aria-hidden="true"
-                    className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#100C18] via-transparent to-transparent"
-                  />
+                  <span className="font-mono text-xs tracking-[0.2em] uppercase text-white/75">LGTM presents · {ev.city}</span>
+                  <div>
+                    <p className="font-mono text-sm uppercase tracking-[0.2em] text-[#C4B5FD] mb-3">{ev.dateShort}</p>
+                    <p className="font-display text-5xl sm:text-6xl font-black leading-[0.92] tracking-[-0.04em] text-white">
+                      {ev.id === 'hack-the-new-year-2027' ? <>HACK THE<br />NEW YEAR</> : <>BUILDERS<br /><span className={ev.id === 'builders-brews-bengaluru-jan-16' ? 'text-[#FFB4F0]' : 'text-[#FFE033]'}>&amp; BREWS</span></>}
+                    </p>
+                    <p className="font-mono text-xs uppercase tracking-[0.18em] text-white/70 mt-4">{ev.id === 'hack-the-new-year-2027' ? '2027 · 3-day hackathon' : ev.id === 'builders-brews-bengaluru-jan-16' ? 'Bengaluru edition' : 'Nebius · Delhi edition'}</p>
+                  </div>
                 </div>
 
                 <div className="p-6 sm:p-8">
@@ -489,9 +496,6 @@ export function UpcomingProgramsSection({
                       <div>
                         <p className="text-white/45 font-mono">Hosted by</p>
                         <p className="text-white font-semibold mt-0.5">{ev.host}</p>
-                        <p className="text-[#C4B5FD] tabular-nums mt-0.5">
-                          {left} of {ev.capacity} left
-                        </p>
                       </div>
                     </div>
                   </div>
@@ -526,21 +530,6 @@ export function UpcomingProgramsSection({
                     </div>
                   </div>
 
-                  <div className="mt-7">
-                    <div className="flex justify-between font-mono text-[11px] text-white/50 mb-1.5 tabular-nums">
-                      <span>{taken} builders registered</span>
-                      <span className="text-[#C4B5FD]">{fillPct}% full</span>
-                    </div>
-                    <div className="h-1.5 w-full bg-white/10 rounded-full overflow-hidden">
-                      <motion.div
-                        initial={{ width: 0 }}
-                        animate={{ width: `${fillPct}%` }}
-                        transition={{ duration: 0.55 }}
-                        className="h-full bg-[#7C3AED] rounded-full"
-                      />
-                    </div>
-                  </div>
-
                   <div className="mt-7 pt-5 border-t border-white/[0.08] flex flex-col sm:flex-row sm:items-center gap-3">
                     {ev.lumaUrl && (
                       <a
@@ -550,6 +539,18 @@ export function UpcomingProgramsSection({
                         className="flex-1 inline-flex items-center justify-center gap-2 px-6 py-3.5 text-sm font-bold text-white bg-[#7C3AED] hover:bg-[#6D28D9] rounded-md transition-colors whitespace-nowrap"
                       >
                         Register on Luma
+                        <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
+                      </a>
+                    )}
+
+                    {ev.unstopUrl && (
+                      <a
+                        href={ev.unstopUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="flex-1 inline-flex items-center justify-center gap-2 px-6 py-3.5 text-sm font-bold text-[#100C18] bg-[#C4FF3E] hover:bg-[#D7FF7A] rounded-md transition-colors whitespace-nowrap"
+                      >
+                        Register on Unstop
                         <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
                       </a>
                     )}

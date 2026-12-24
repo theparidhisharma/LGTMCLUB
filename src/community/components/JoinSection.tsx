@@ -30,7 +30,7 @@ const SWATCHES = ['#C4B5FD', '#A855F7', '#7C3AED', '#2E1065'];
 export function JoinSection({ savedPass, onSavePass }: JoinSectionProps) {
   const [mode, setMode] = useState<'student' | 'company'>('student');
   const [handle, setHandle] = useState(savedPass?.handle || 'YOUR_HANDLE');
-  const [city, setCity] = useState<HubName>(savedPass?.city || 'New Delhi');
+  const [city, setCity] = useState<HubName>(savedPass?.city || 'Delhi NCR');
   const [power, setPower] = useState(savedPass?.power || SUPERPOWERS[0]);
   const [color, setColor] = useState(
     savedPass?.color && SWATCHES.includes(savedPass.color) ? savedPass.color : SWATCHES[1]
@@ -125,8 +125,7 @@ export function JoinSection({ savedPass, onSavePass }: JoinSectionProps) {
                 >
                   <div>
                     <div className="flex items-center justify-between font-mono text-xs font-semibold">
-                      <span>{ch.members}</span>
-                      {active && <span className="underline">ACTIVE</span>}
+                      <span>{ch.status === 'UPCOMING' ? 'UPCOMING' : active ? 'ACTIVE' : ''}</span>
                     </div>
                     <h3 className="font-display text-3xl font-extrabold mt-2">
                       {ch.city}

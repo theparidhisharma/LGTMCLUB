@@ -1,6 +1,6 @@
 export const CORP_IMAGES = {
   adobeHall: '/assets/aistudio/image_f79d6f15.png',
-  orientation: '/assets/aistudio/orientation_2.jpg',
+  orientation: '/assets/aistudio/lgtm-auditorium.webp',
 };
 
 export type FormatGroup = 'Build & Compete' | 'Launch & Adopt' | 'Community & Talent';
