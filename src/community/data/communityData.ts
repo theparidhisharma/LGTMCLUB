@@ -1,5 +1,5 @@
 export type EventKind = 'Hackathon' | 'AI Challenge' | 'CTF' | 'Workshop' | 'Meetup' | 'Buildathon';
-export type HubName = 'New Delhi' | 'Noida' | 'Gurugram' | 'Campus Tour';
+export type HubName = 'Delhi NCR' | 'Bangalore' | 'Campus Tour' | 'Chandigarh' | 'New Delhi' | 'Noida' | 'Gurugram';
 
 export interface ClubEvent {
   id: string;
@@ -10,8 +10,8 @@ export interface ClubEvent {
   time: string;
   spot: string;
   host: string;
-  capacity: number;
-  baseTaken: number;
+  capacity?: number;
+  baseTaken?: number;
   accent: '#FFE033' | '#C4FF3E' | '#FF4FD8' | '#FFFBF0';
   blurb: string;
   perks: string[];
@@ -19,6 +19,7 @@ export interface ClubEvent {
   image?: string;
   imageAlt?: string;
   lumaUrl?: string;
+  unstopUrl?: string;
 }
 
 export interface BuildProject {
@@ -46,7 +47,7 @@ export interface HubCard {
   vibe: string;
   spot: string;
   meetDay: string;
-  members: string;
+  status?: 'ACTIVE' | 'UPCOMING';
   color: string;
   perk: string;
 }
@@ -62,129 +63,58 @@ export const IMAGES = {
 
 export const STAGE_IMAGES = {
   adobeHall: '/assets/aistudio/image_f79d6f15.png',
-  orientation: '/assets/aistudio/orientation_2.jpg',
+  orientation: '/assets/aistudio/orientation_2_dabef32c.HEIC',
 };
 
 export const INITIAL_EVENTS: ClubEvent[] = [
   {
-    id: 'lgtm-flagship-hack',
-    title: 'LGTM Flagship Buildathon: 36 Hours of Real Shipping',
+    id: 'hack-the-new-year-2027',
+    title: 'Hack the New Year 2027',
     kind: 'Hackathon',
-    city: 'New Delhi',
-    dateShort: 'JAN 17–18',
-    time: '09:00 start',
-    spot: 'Delhi NCR Main Campus Hall',
-    host: 'LGTM Core Team',
-    capacity: 250,
-    baseTaken: 196,
-    accent: '#FFE033',
-    image: '/src/assets/images/lgtm_corporate_stage_1798085309046.jpg',
-    imageAlt: 'LGTM builders gathered around a hands-on prototype at a campus event.',
-    lumaUrl: 'https://lu.ma/lgtm-flagship-buildathon',
-    blurb:
-      'Flagship campus buildathon bringing student engineers together to integrate real partner APIs, ship live prototypes on stage, and earn direct feedback from founders.',
-    perks: ['Free meals, chai & midnight snacks', 'Partner API credits & swag', 'Direct hiring & mentorship tables'],
-    bring: ['Laptop + extension board', 'Student ID card', 'Ship-first attitude'],
-  },
-  {
-    id: 'lgtm-ai-sprint',
-    title: 'Agentic AI Challenge: Build, Eval & Demo Live',
-    kind: 'AI Challenge',
-    city: 'Gurugram',
-    dateShort: 'JAN 24',
-    time: '10:00–19:00',
-    spot: 'CyberHub Community Loft',
-    host: 'LGTM × Partner Labs',
-    capacity: 120,
-    baseTaken: 89,
-    accent: '#FF4FD8',
-    image: '/src/assets/images/lgtm_delhi_hero_1798084893671.jpg',
-    imageAlt: 'LGTM community members posing together at a technology event.',
-    lumaUrl: 'https://lu.ma/lgtm-agentic-ai-challenge',
-    blurb:
-      'No slide-deck wrappers. Build working AI agents and evaluation pipelines tested on real edge cases, then survive a 3-minute live stage demo without crashing.',
-    perks: ['Live model credits on arrival', 'Hands-on review by AI engineers', 'Cash bounty for best eval suite'],
-    bring: ['API-ready dev setup', 'One stubborn real-world problem'],
-  },
-  {
-    id: 'lgtm-midnight-ctf',
-    title: 'Break Everything: Live Security CTF Night',
-    kind: 'CTF',
-    city: 'Noida',
-    dateShort: 'JAN 31',
-    time: '17:00–23:00',
-    spot: 'Sector 62 Campus Lab',
-    host: 'LGTM Red Team',
-    capacity: 90,
-    baseTaken: 68,
+    city: 'Delhi NCR',
+    dateShort: 'DEC 31 – JAN 02',
+    time: '3-day build sprint',
+    spot: 'Online',
+    host: 'LGTM',
     accent: '#C4FF3E',
-    image: '/src/assets/images/event_midnight_demo_1798084536963.jpg',
-    imageAlt: 'Laptop and prototype setup during a hands-on hardware demonstration.',
-    lumaUrl: 'https://lu.ma/lgtm-security-ctf-night',
     blurb:
-      'Web exploits, binary puzzles, reverse engineering, and OSINT traps projected live on the leaderboard wall. First team to clear the boss flag takes the trophy.',
-    perks: ['Beginner-friendly warm-up track', 'Live scoreboard drama', 'Sticker packs for every flag'],
-    bring: ['Laptop with Kali / VM or browser', 'Squad of 1–4 hackers'],
+      'Start the new year by building. A three-day online hackathon to explore developer tools, experiment with Tavily and Nebius infrastructure, and turn an idea into a working project.',
+    perks: [],
+    bring: ['Your laptop', 'A project idea and curiosity to build'],
+    lumaUrl: 'https://luma.com/w63qnqzi',
+    unstopUrl: 'https://unstop.com/p/hack-the-new-year-2027-lgtm-1887611',
   },
   {
-    id: 'lgtm-sdk-workshop',
-    title: 'Zero-to-PR: Hands-On SDK & API Integration Sprint',
-    kind: 'Workshop',
-    city: 'Campus Tour',
-    dateShort: 'FEB 07',
-    time: '13:00–17:00',
-    spot: 'Rotating NCR Engineering Campuses',
-    host: 'LGTM Chapter Leads',
-    capacity: 150,
-    baseTaken: 102,
-    accent: '#FFFBF0',
-    image: '/assets/aistudio/orientation_2.jpg',
-    imageAlt: 'Students seated in a classroom during a campus technical session.',
-    lumaUrl: 'https://lu.ma/lgtm-zero-to-pr-sprint',
-    blurb:
-      'Partner teams bring fresh SDKs and APIs straight to student benches. Walk in from scratch, open a real merged pull request, and leave with verified dev feedback.',
-    perks: ['Guaranteed merged PR walkthrough', 'Direct bug-bounty swag', 'Fast-track feedback loop with founders'],
-    bring: ['GitHub account & laptop', 'Curiosity to poke docs until they break'],
-  },
-  {
-    id: 'lgtm-demo-meetup',
-    title: 'Delhi Builders Meetup & Open Demo Night',
+    id: 'builders-brews-bengaluru-jan-16',
+    title: 'Builders & Brews — Bengaluru Edition',
     kind: 'Meetup',
-    city: 'New Delhi',
-    dateShort: 'FEB 14',
-    time: '16:00–20:00',
-    spot: 'Connaught Place Studio Loft',
-    host: 'LGTM Core Team',
-    capacity: 110,
-    baseTaken: 74,
-    accent: '#FFE033',
-    image: '/src/assets/images/lgtm_campus_demo_1798084895731.jpg',
-    imageAlt: 'A student demonstrating a prototype built with a 3D printer.',
-    lumaUrl: 'https://lu.ma/lgtm-delhi-builders-meetup',
+    city: 'Bangalore',
+    dateShort: 'JAN 16',
+    time: 'See event registration for schedule',
+    spot: 'Bengaluru',
+    host: 'LGTM',
+    accent: '#FF4FD8',
     blurb:
-      'In-person technical talks, 3-minute live demos, and founder Q&A connecting student developers with teams building out of Delhi NCR.',
-    perks: ['3-minute open demo slots', 'Speaker AMA & networking', 'Chai & snacks'],
-    bring: ['Working side project if demoing', 'Notebook'],
+      'A chance to meet the people building around you. Join developers, student builders and founders for an in-person community gathering focused on conversations, ideas and what everyone is shipping.',
+    perks: [],
+    bring: ['Yourself', 'A project or idea to talk about'],
+    lumaUrl: 'https://luma.com/builders-5jr3',
   },
   {
-    id: 'lgtm-india-buildathon',
-    title: 'Founder Cohort Buildathon: Ship Your First Integration',
-    kind: 'Buildathon',
-    city: 'Gurugram',
-    dateShort: 'FEB 21–23',
-    time: 'Multi-day',
-    spot: 'Online + Gurugram Finals',
-    host: 'LGTM × Accelerator Partners',
-    capacity: 200,
-    baseTaken: 138,
-    accent: '#C4FF3E',
-    image: '/src/assets/images/hero_hackathon_flash_1798084533768.jpg',
-    imageAlt: 'Students attending a technical workshop in a campus classroom.',
-    lumaUrl: 'https://lu.ma/lgtm-founder-cohort-buildathon',
+    id: 'nebius-builders-brews-delhi-jan-23',
+    title: 'Nebius Builders & Brews — Delhi Edition',
+    kind: 'Meetup',
+    city: 'Delhi NCR',
+    dateShort: 'JAN 23',
+    time: 'See event registration for schedule',
+    spot: 'Delhi NCR',
+    host: 'LGTM × Nebius',
+    accent: '#FFE033',
     blurb:
-      'Multi-day product launch sprint where teams integrate accelerator startups’ APIs and SDKs, culminating in live demos and transparent DX reports.',
-    perks: ['Sandbox credits & starter kits', 'Direct mentor review calls', 'Fast-track internship interviews'],
-    bring: ['Team of 1–4 builders', 'API-ready dev environment'],
+      'An in-person gathering for developers and student builders to connect, exchange ideas and explore the tools and infrastructure shaping what they build next.',
+    perks: [],
+    bring: ['Yourself', 'Questions, ideas or a project to share'],
+    lumaUrl: 'https://luma.com/builders-csht',
   },
 ];
 
@@ -286,40 +216,40 @@ export const IDEA_VERDICTS = [
 
 export const HUB_CARDS: HubCard[] = [
   {
-    city: 'New Delhi',
+    city: 'Delhi NCR',
     vibe: 'Core chapter & flagship buildathons',
-    spot: 'Delhi NCR HQ & partner campuses',
+    spot: 'Delhi NCR & partner campuses',
     meetDay: 'Weekly meetups + jams',
-    members: '4,200+ Builders',
+    status: 'ACTIVE',
     color: '#FFE033',
-    perk: 'Home of the 36-hr LGTM Flagship Hack',
+    perk: 'Home base for LGTM community buildathons',
   },
   {
-    city: 'Noida',
-    vibe: 'CTF nights & late-night coding squads',
-    spot: 'Sector 62 & Gr. Noida belt',
-    meetDay: 'Fridays + weekend sprints',
-    members: '2,600+ Builders',
+    city: 'Bangalore',
+    vibe: 'Builder meetups & collaborative builds',
+    spot: 'Bengaluru',
+    meetDay: 'Community events + build sessions',
+    status: 'ACTIVE',
     color: '#C4FF3E',
-    perk: 'Non-stop red-team & systems labs',
-  },
-  {
-    city: 'Gurugram',
-    vibe: 'AI sprints, founders & startup demos',
-    spot: 'CyberHub & nearby campuses',
-    meetDay: 'Saturdays + demo nights',
-    members: '1,900+ Builders',
-    color: '#FF4FD8',
-    perk: 'Direct founder feedback & hiring tables',
+    perk: 'A growing space for builders to meet and ship',
   },
   {
     city: 'Campus Tour',
-    vibe: 'Pop-up SDK workshops across India',
-    spot: 'Partner colleges & accelerator drops',
-    meetDay: 'Monthly execution sprints',
-    members: '10,000+ Network',
+    vibe: 'Pop-up workshops across India',
+    spot: 'Partner colleges & campuses',
+    meetDay: 'Across the academic year',
+    status: 'ACTIVE',
     color: '#FFFBF0',
-    perk: 'End-to-end execution for tech launches',
+    perk: 'Hands-on sessions and campus activations',
+  },
+  {
+    city: 'Chandigarh',
+    vibe: 'A new builder community is on the way',
+    spot: 'Chandigarh',
+    meetDay: 'Chapter coming soon',
+    status: 'UPCOMING',
+    color: '#E9D5FF',
+    perk: 'More details coming soon',
   },
 ];
 
