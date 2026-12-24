@@ -5,6 +5,7 @@ import { soundFx } from '../corporate/three/glUtils';
 
 interface TopNavProps {
   onPartnerClick: () => void;
+  onBackToCorporate: () => void;
 }
 
 const LINKS = [
@@ -14,7 +15,7 @@ const LINKS = [
   { href: '#partner', label: 'Hubs' },
 ];
 
-export function TopNav({ onPartnerClick }: TopNavProps) {
+export function TopNav({ onPartnerClick, onBackToCorporate }: TopNavProps) {
   const [open, setOpen] = useState(false);
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, { stiffness: 260, damping: 32, restDelta: 0.001 });
@@ -49,7 +50,17 @@ export function TopNav({ onPartnerClick }: TopNavProps) {
           ))}
         </nav>
 
-        <div className="flex items-center gap-3 shrink-0">
+        <div className="flex items-center gap-4 shrink-0">
+          <button
+            type="button"
+            onClick={() => {
+              soundFx.playTick(620);
+              onBackToCorporate();
+            }}
+            className="hidden sm:inline-flex items-center text-xs font-bold text-[#160A2B]/65 hover:text-[#7C3AED] transition-colors whitespace-nowrap cursor-pointer"
+          >
+            ← Corporate Site
+          </button>
           <button
             type="button"
             onClick={() => {
@@ -75,6 +86,16 @@ export function TopNav({ onPartnerClick }: TopNavProps) {
       {open && (
         <div className="md:hidden border-t-[3px] border-[#160A2B] bg-[#DDD6FE] px-5 py-4">
           <nav aria-label="Mobile navigation" className="flex flex-col gap-2">
+            <button
+              type="button"
+              onClick={() => {
+                setOpen(false);
+                onBackToCorporate();
+              }}
+              className="py-2.5 text-lg font-display font-bold text-[#7C3AED] text-left border-b-2 border-[#160A2B]/20 cursor-pointer"
+            >
+              ← Corporate Site
+            </button>
             {LINKS.map((link) => (
               <a
                 key={link.href}
