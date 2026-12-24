@@ -161,7 +161,7 @@ export function LoadingScreen({ onComplete }: LoadingScreenProps) {
             <div className="w-full aspect-[1766/437] overflow-hidden rounded-md">
               <img
                 src={STAGE_IMAGES.adobeHall}
-                alt="Packed Adobe auditorium"
+                alt="Packed auditorium"
                 className="w-full h-full object-contain block brightness-95 contrast-[1.06] saturate-[0.82]"
               />
             </div>

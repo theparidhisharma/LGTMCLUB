@@ -63,7 +63,7 @@ export const IMAGES = {
 
 export const STAGE_IMAGES = {
   adobeHall: '/assets/aistudio/image_f79d6f15.png',
-  orientation: '/assets/aistudio/orientation_2.jpg',
+  orientation: '/assets/aistudio/orientation_2_dabef32c.HEIC',
 };
 
 export const INITIAL_EVENTS: ClubEvent[] = [
