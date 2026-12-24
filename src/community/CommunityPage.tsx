@@ -27,7 +27,11 @@ function load<T>(key: string, fallback: T): T {
   }
 }
 
-export function CommunityPage() {
+interface CommunityPageProps {
+  onBackToCorporate: () => void;
+}
+
+export function CommunityPage({ onBackToCorporate }: CommunityPageProps) {
   const [claimedIds, setClaimedIds] = useState<string[]>(() => load(STORE.claimedEvents, []));
   const [hypedIds, setHypedIds] = useState<string[]>(() => load(STORE.hypedBuilds, []));
   const [customBuilds, setCustomBuilds] = useState<BuildProject[]>(() => load(STORE.customBuilds, []));
@@ -59,7 +63,7 @@ export function CommunityPage() {
   return (
     <MotionConfig reducedMotion="user">
       <div className="community-view min-h-screen flex flex-col bg-[#F5F3FF] text-[#160A2B] overflow-x-hidden">
-        <TopNav onPartnerClick={() => document.getElementById('partner')?.scrollIntoView({ behavior: 'smooth' })} />
+        <TopNav onPartnerClick={() => document.getElementById('partner')?.scrollIntoView({ behavior: 'smooth' })} onBackToCorporate={onBackToCorporate} />
         <main className="flex-1">
           <LgtmWorld3D onNavigateSection={(sectionId) => document.getElementById(sectionId)?.scrollIntoView({ behavior: 'smooth' })} />
           <div className="relative">
