@@ -293,11 +293,6 @@ export function UpcomingProgramsSection({
 
                         {/* Quick Hover Action Row */}
                         <div className="mt-3.5 flex items-center justify-between gap-2 text-xs">
-                          <span className="inline-flex items-center gap-1 font-semibold text-white/80 group-hover:text-[#DDD6FE] transition-colors">
-                            Open catalogue
-                            <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
-                          </span>
-
                           {ev.lumaUrl && (
                             <a
                               href={ev.lumaUrl}
