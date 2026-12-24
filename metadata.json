@@ -1,0 +1,8 @@
+{
+  "name": "Remix TechTribe Hub",
+  "description": "A unique, engaging online platform designed to connect, empower, and grow your local or global technology community.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

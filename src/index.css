@@ -1,0 +1,140 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Bricolage Grotesque", system-ui, sans-serif;
+  --font-sans: "DM Sans", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+
+  --color-cream: #FFFBF0;
+  --color-ink: #111111;
+  --color-sun: #FFE033;
+  --color-cobalt: #7C3AED;
+  --color-violet-pop: #7C3AED;
+  --color-lime-pop: #C4FF3E;
+  --color-hot-red: #FF3B30;
+  --color-hot-pink: #FF4FD8;
+}
+
+@layer base {
+  html {
+    background-color: #05040A;
+    color: #FFFFFF;
+    font-family: var(--font-sans);
+    scroll-padding-top: 5rem;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+}
+
+/* Tactile neo-brutalist hard offset shadows */
+.shadow-hard {
+  box-shadow: 6px 6px 0px #111111;
+}
+
+.shadow-hard-lg {
+  box-shadow: 10px 10px 0px #111111;
+}
+
+.shadow-hard-sm {
+  box-shadow: 4px 4px 0px #111111;
+}
+
+.shadow-hard-yellow {
+  box-shadow: 8px 8px 0px #FFE033;
+}
+
+.press-btn {
+  transition: transform 140ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 140ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.press-btn:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 8px 8px 0px #111111;
+}
+
+.press-btn:active {
+  transform: translate(4px, 4px);
+  box-shadow: 2px 2px 0px #111111;
+}
+
+/* Crisp subtle halftone / graph background accents */
+.bg-graph-paper {
+  background-image:
+    linear-gradient(to right, rgba(17, 17, 17, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(17, 17, 17, 0.06) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+.bg-dots-dark {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.16) 1.5px, transparent 1.5px);
+  background-size: 24px 24px;
+}
+
+.bg-dots-ink {
+  background-image: radial-gradient(rgba(17, 17, 17, 0.14) 1.5px, transparent 1.5px);
+  background-size: 20px 20px;
+}
+
+/* Dual-direction infinite marquee ticker */
+@keyframes marqueeLeft {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes marqueeRight {
+  0% {
+    transform: translateX(-50%);
+  }
+  100% {
+    transform: translateX(0%);
+  }
+}
+
+.animate-marquee-left {
+  display: flex;
+  width: max-content;
+  animation: marqueeLeft 26s linear infinite;
+}
+
+.animate-marquee-right {
+  display: flex;
+  width: max-content;
+  animation: marqueeRight 30s linear infinite;
+}
+
+.marquee-wrap:hover .animate-marquee-left,
+.marquee-wrap:hover .animate-marquee-right {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-marquee-left,
+  .animate-marquee-right {
+    animation: none;
+  }
+}
+
+/* Community-page-only utilities retained from the original community site. */
+.community-view .shadow-hard-purple { box-shadow: 8px 8px 0px #C4B5FD; }
+.community-view .shadow-hard-plum { box-shadow: 6px 6px 0px #160A2B; }
+.community-view .shadow-hard-plum-lg { box-shadow: 10px 10px 0px #160A2B; }
+.community-view .shadow-hard-plum-sm { box-shadow: 4px 4px 0px #160A2B; }
+.community-view .shadow-hard-violet { box-shadow: 6px 6px 0px #5B21B6; }
+.community-view .press-btn:hover { box-shadow: 8px 8px 0px #160A2B; }
+.community-view .press-btn:active { box-shadow: 2px 2px 0px #160A2B; }
+.community-view .bg-graph-purple {
+  background-image: linear-gradient(to right, rgba(91, 33, 182, 0.1) 1px, transparent 1px), linear-gradient(to bottom, rgba(91, 33, 182, 0.1) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
